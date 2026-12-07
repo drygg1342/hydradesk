@@ -1,0 +1,41 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+ui/frontend/node_modules/
+ui/dist/
+
+# Compiled Native Binaries & Release Artifacts
+ui/native/bin/
+release/
+*.exe
+*.dll
+*.sys
+*.pdb
+*.cat
+*.cer
+
+# Runtime Secrets, State & Test Artifacts
+tests/artifacts/
+*.dpapi
+auth.token
+runtime.json
+audit.db*
+license.json
+master_license.json
+*.hdbak
+*.tmp
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,230 @@
+/* ==========================================================================
+   HydraDesk Control — HydraDesk Visual Design System, Color Schemes & Interface Styles
+   Supports 4 Color Schemes (hydra_ocean, dark_slate, high_contrast, system)
+   and 3 Interface Styles (classic [Fusion], modern, compact) live without reload
+   ========================================================================== */
+
+:root,
+[data-theme="hydra_ocean"] {
+  --bg-window: #f0f2f5;
+  --bg-surface: #ffffff;
+  --bg-panel: #f7f8fa;
+  --bg-panel-alt: #eceff3;
+  --bg-header: #e8ecf1;
+  --bg-tab-inactive: #e4e7ec;
+  --bg-tab-hover: #edf0f5;
+  --bg-button: linear-gradient(180deg, #ffffff 0%, #f1f3f6 100%);
+  --bg-button-hover: linear-gradient(180deg, #ffffff 0%, #e6eef9 100%);
+  --bg-button-active: #dfe7f2;
+  --bg-button-disabled: #f3f4f6;
+  --bg-input: #ffffff;
+  --bg-tile: #f4f6f9;
+  --bg-tile-hover: #ebf3ff;
+  --bg-tile-active: #fff7ed;
+  --bg-tile-conflict: #fef2f2;
+  --bg-menu: #ffffff;
+  --bg-menu-hover: #e6f0fd;
+  --bg-tooltip: #fffef5;
+  --bg-badge: #e5e7eb;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.42);
+  --bg-row-stripe: #f9fafb;
+
+  --border-default: #c8cdd5;
+  --border-strong: #9ca3af;
+  --border-subtle: #e2e5ea;
+  --border-tile: #3b82f6;
+  --border-focus: #2563eb;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-disabled: #9ca3af;
+  --text-link: #1d4ed8;
+  --text-on-accent: #ffffff;
+  --logo-desk: #111827;
+
+  --accent-primary: #0284c7;
+  --accent-primary-dark: #0369a1;
+  --accent-brand: #06b6d4;
+  --accent-brand-bright: #10b981;
+
+  --status-green: #22c55e;
+  --status-amber: #f59e0b;
+  --status-red: #ef4444;
+  --status-gray: #9ca3af;
+
+  --blink-hotplug-a: #ef4444;
+  --blink-hotplug-b: #a855f7;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.14);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="dark_slate"] {
+  --bg-window: #12161f;
+  --bg-surface: #1b2130;
+  --bg-panel: #232b3d;
+  --bg-panel-alt: #1f2738;
+  --bg-header: #161c28;
+  --bg-tab-inactive: #1a2130;
+  --bg-tab-hover: #242d40;
+  --bg-button: linear-gradient(180deg, #2b354b 0%, #232b3d 100%);
+  --bg-button-hover: linear-gradient(180deg, #33405a 0%, #2a344a 100%);
+  --bg-button-active: #1e2636;
+  --bg-button-disabled: #1a202e;
+  --bg-input: #141925;
+  --bg-tile: #222a3c;
+  --bg-tile-hover: #283550;
+  --bg-tile-active: #3a2b16;
+  --bg-tile-conflict: #3b1c22;
+  --bg-menu: #1e2536;
+  --bg-menu-hover: #2b3954;
+  --bg-tooltip: #111827;
+  --bg-badge: #2c3549;
+  --bg-modal-backdrop: rgba(2, 6, 23, 0.68);
+  --bg-row-stripe: #1e2637;
+
+  --border-default: #334155;
+  --border-strong: #475569;
+  --border-subtle: #283247;
+  --border-tile: #38bdf8;
+  --border-focus: #38bdf8;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #7e8da4;
+  --text-disabled: #4b5563;
+  --text-link: #60a5fa;
+  --text-on-accent: #ffffff;
+  --logo-desk: #f8fafc;
+
+  --accent-primary: #38bdf8;
+  --accent-primary-dark: #0284c7;
+  --accent-brand: #06b6d4;
+  --accent-brand-bright: #10b981;
+
+  --status-green: #4ade80;
+  --status-amber: #fbbf24;
+  --status-red: #f87171;
+  --status-gray: #64748b;
+
+  --blink-hotplug-a: #fb7185;
+  --blink-hotplug-b: #c084fc;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="high_contrast"] {
+  --bg-window: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-panel: #121212;
+  --bg-panel-alt: #1a1a1a;
+  --bg-header: #000000;
+  --bg-tab-inactive: #111111;
+  --bg-tab-hover: #222222;
+  --bg-button: #111111;
+  --bg-button-hover: #262626;
+  --bg-button-active: #333333;
+  --bg-button-disabled: #0d0d0d;
+  --bg-input: #000000;
+  --bg-tile: #0f0f0f;
+  --bg-tile-hover: #1e293b;
+  --bg-tile-active: #422006;
+  --bg-tile-conflict: #450a0a;
+  --bg-menu: #000000;
+  --bg-menu-hover: #1d4ed8;
+  --bg-tooltip: #000000;
+  --bg-badge: #1f2937;
+  --bg-modal-backdrop: rgba(0, 0, 0, 0.85);
+  --bg-row-stripe: #141414;
+
+  --border-default: #ffffff;
+  --border-strong: #ffff00;
+  --border-subtle: #9ca3af;
+  --border-tile: #00ffff;
+  --border-focus: #ffff00;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
+  --text-muted: #d1d5db;
+  --text-disabled: #6b7280;
+  --text-link: #38bdf8;
+  --text-on-accent: #000000;
+  --logo-desk: #ffffff;
+
+  --accent-primary: #00e5ff;
+  --accent-primary-dark: #00b8d4;
+  --accent-brand: #ffd600;
+  --accent-brand-bright: #ffff00;
+
+  --status-green: #00e676;
+  --status-amber: #ffd600;
+  --status-red: #ff1744;
+  --status-gray: #9e9e9e;
+
+  --blink-hotplug-a: #ff1744;
+  --blink-hotplug-b: #e040fb;
+
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 2px #ffffff;
+  --shadow-lg: 0 0 0 2px #ffff00;
+}
+
+/* ==========================================================================
+   Interface Styles (Density, Radius, GroupBox Framing)
+   ========================================================================== */
+
+:root,
+[data-style="classic"] {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --card-padding: 8px;
+  --group-padding: 12px 14px;
+  --btn-padding: 5px 12px;
+  --font-size-base: 13px;
+  --font-size-sm: 12px;
+  --font-size-xs: 11px;
+  --tile-size: 56px;
+  --monitor-tile-w: 162px;
+  --monitor-tile-h: 96px;
+  --card-shadow: none;
+  --workplace-gap: 6px;
+}
+
+[data-style="modern"] {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --card-padding: 12px;
+  --group-padding: 16px 18px;
+  --btn-padding: 7px 14px;
+  --font-size-base: 13.5px;
+  --font-size-sm: 12.5px;
+  --font-size-xs: 11.5px;
+  --tile-size: 62px;
+  --monitor-tile-w: 174px;
+  --monitor-tile-h: 104px;
+  --card-shadow: var(--shadow-sm);
+  --workplace-gap: 10px;
+}
+
+[data-style="compact"] {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --card-padding: 5px;
+  --group-padding: 8px 10px;
+  --btn-padding: 3px 9px;
+  --font-size-base: 12px;
+  --font-size-sm: 11px;
+  --font-size-xs: 10px;
+  --tile-size: 46px;
+  --monitor-tile-w: 136px;
+  --monitor-tile-h: 80px;
+  --card-shadow: none;
+  --workplace-gap: 4px;
+}

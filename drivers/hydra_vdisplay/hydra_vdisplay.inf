@@ -1,0 +1,69 @@
+;
+; hydra_vdisplay.inf
+; HydraDesk Control UMDF 2.0 + IddCx 1.4 Indirect Display Driver
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Display
+ClassGuid   = {4d36e968-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+DriverVer   = 12/06/2026,1.0.0.0
+CatalogFile = hydra_vdisplay.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceName% = HydraVDisplay_Install, Root\HydraVDisplay
+
+[HydraVDisplay_Install.NT]
+CopyFiles = UMDriverCopy
+FeatureScore = F9
+
+[HydraVDisplay_Install.NT.HW]
+AddReg = HydraVDisplay_HW_AddReg
+
+[HydraVDisplay_HW_AddReg]
+HKR,,UpperFilters,0x00010000,"IndirectKmd"
+HKR,"WUDF","DeviceGroup",0x00000000,"IndirectDisplay"
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[HydraVDisplay_Install.NT.Services]
+AddService = WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[HydraVDisplay_Install.NT.Wdf]
+UmdfService = hydra_vdisplay,HydraVDisplay_UMDF_Install
+UmdfServiceOrder = hydra_vdisplay
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[HydraVDisplay_UMDF_Install]
+UmdfLibraryVersion = 2.15.0
+ServiceBinary = %13%\hydra_vdisplay.dll
+UmdfExtensions = IddCx0102
+
+[WUDFRD_ServiceInstall]
+DisplayName   = %WudfRdDisplayName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[DestinationDirs]
+UMDriverCopy = 13
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+hydra_vdisplay.dll = 1
+
+[UMDriverCopy]
+hydra_vdisplay.dll
+
+[Strings]
+ManufacturerName   = "HydraDesk Control Project"
+DiskName           = "HydraDesk Control Virtual Display Installation Media"
+DeviceName         = "HydraDesk Control Virtual & Split Display Adapter (IddCx 1.4)"
+WudfRdDisplayName  = "Windows Driver Foundation - User-mode Driver Framework Reflector"

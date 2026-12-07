@@ -1,0 +1,58 @@
+;
+; hydra_net_wfp.inf
+; HydraDesk Control WFP ALE Bind/Connect Redirect v4 Callout Driver
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = WFPCALLOUTS
+ClassGuid   = {57465043-616C-6C6F-7574-5F636C617373}
+Provider    = %ManufacturerName%
+DriverVer   = 12/06/2026,1.0.0.0
+CatalogFile = hydra_net_wfp.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hydra_net_wfp.sys = 1,,
+
+[DefaultInstall.NTamd64]
+CopyFiles = HydraNetWfp_CopyFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = hydra_net_wfp,, HydraNetWfp_Service_Inst
+
+[DefaultUninstall.NTamd64]
+LegacyUninstall = 1
+DelFiles = HydraNetWfp_CopyFiles
+
+[DefaultUninstall.NTamd64.Services]
+DelService = hydra_net_wfp,0x00000200
+
+[HydraNetWfp_CopyFiles]
+hydra_net_wfp.sys
+
+[HydraNetWfp_Service_Inst]
+DisplayName    = %ServiceDesc%
+Description    = %ServiceDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\hydra_net_wfp.sys
+Dependencies   = BFE
+
+[DefaultInstall.NTamd64.Wdf]
+KmdfService = hydra_net_wfp, HydraNetWfp_wdfsect
+
+[HydraNetWfp_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+ManufacturerName = "HydraDesk Control Project"
+DiskName         = "HydraDesk Control WFP Network Redirect Installation Media"
+ServiceDesc      = "HydraDesk Control WFP Per-Seat IPv4 Redirect Callout Driver"
